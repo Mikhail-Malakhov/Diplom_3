@@ -30,9 +30,9 @@ class TestMainFunctionality:
     def test_click_ingredient_opens_details(self, driver):
         main_page = MainPage(driver)
         main_page.open_main()
-        name = main_page.get_ingredient_name(MainPageLocators.FIRST_SAUCE)
+        name = main_page.get_ingredient_name(MainPageLocators.SAUCE)
 
-        main_page.click_ingredient(MainPageLocators.FIRST_SAUCE)
+        main_page.click_ingredient(MainPageLocators.SAUCE)
 
         assert main_page.is_ingredient_details_opened()
         assert main_page.get_ingredient_details_name() == name
@@ -41,7 +41,7 @@ class TestMainFunctionality:
     def test_close_ingredient_details_by_cross(self, driver):
         main_page = MainPage(driver)
         main_page.open_main()
-        main_page.click_ingredient(MainPageLocators.FIRST_SAUCE)
+        main_page.click_ingredient(MainPageLocators.SAUCE)
         main_page.is_ingredient_details_opened()
 
         main_page.close_modal()
@@ -52,8 +52,8 @@ class TestMainFunctionality:
     def test_add_ingredient_increases_counter(self, driver):
         main_page = MainPage(driver)
         main_page.open_main()
-        before = main_page.get_ingredient_counter(MainPageLocators.FIRST_SAUCE)
+        before = main_page.get_ingredient_counter(MainPageLocators.SAUCE)
 
-        main_page.add_ingredient_to_order(MainPageLocators.FIRST_SAUCE)
+        main_page.add_ingredient_to_order(MainPageLocators.SAUCE)
 
-        assert main_page.wait_ingredient_counter(MainPageLocators.FIRST_SAUCE, before + 1) == before + 1
+        assert main_page.wait_ingredient_counter(MainPageLocators.SAUCE, before + 1) == before + 1

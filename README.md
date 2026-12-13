@@ -26,7 +26,8 @@
 - `locators/` — локаторы элементов по страницам
 - `pages/` — Page Object: `BasePage` (общие действия и шапка), `MainPage`, `FeedPage`, `LoginPage`
 - `tests/` — тесты и фикстуры (`conftest.py`)
-- `data.py` — URL и константы, `helpers.py` — генерация пользователя и запросы к API
+- `data.py` — URL и константы, `helpers.py` — генерация тестовых данных пользователя
+- `methods/user_methods.py` — создание и удаление пользователя через API
 - `allure_results/` — результаты прогона для Allure-отчёта
 - `allure_report.html` — готовый Allure-отчёт одним файлом (открывается в браузере без сервера)
 

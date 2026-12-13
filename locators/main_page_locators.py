@@ -4,8 +4,10 @@ from selenium.webdriver.common.by import By
 class MainPageLocators:
     TITLE = (By.XPATH, "//h1[text()='Соберите бургер']")
 
-    FIRST_BUN = (By.XPATH, "//h2[text()='Булки']/following-sibling::ul[1]/a[1]")
-    FIRST_SAUCE = (By.XPATH, "//h2[text()='Соусы']/following-sibling::ul[1]/a[1]")
+    BUN = (By.XPATH, "//a[contains(@class, 'BurgerIngredient_ingredient')]"
+                     "[.//img[@alt='Краторная булка N-200i']]")
+    SAUCE = (By.XPATH, "//a[contains(@class, 'BurgerIngredient_ingredient')]"
+                       "[.//img[@alt='Соус фирменный Space Sauce']]")
     INGREDIENT_NAME = (By.XPATH, ".//p[contains(@class, 'BurgerIngredient_ingredient__text')]")
     INGREDIENT_COUNTER = (By.XPATH, ".//p[contains(@class, 'counter_counter__num')]")
 

@@ -2,7 +2,8 @@ import pytest
 from selenium import webdriver
 
 from data import Urls
-from helpers import delete_user, generate_user, register_user
+from helpers import generate_user
+from methods.user_methods import UserMethods
 from pages.login_page import LoginPage
 
 
@@ -34,9 +35,9 @@ def driver(request):
 @pytest.fixture
 def user():
     data = generate_user()
-    token = register_user(data)
+    token = UserMethods.register(data)
     yield data
-    delete_user(token)
+    UserMethods.delete(token)
 
 
 @pytest.fixture

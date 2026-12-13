@@ -27,6 +27,7 @@ class BasePage:
     def __init__(self, driver):
         self.driver = driver
 
+    @allure.step('Создать ожидание на {timeout} с')
     def wait(self, timeout=TIMEOUT):
         # React перерисовывает элементы, поэтому устаревшие ссылки просто перечитываем
         return WebDriverWait(self.driver, timeout,
@@ -36,19 +37,20 @@ class BasePage:
     def open(self, url):
         self.driver.get(url)
 
+    @allure.step('Найти видимый элемент {locator}')
     def find_visible(self, locator):
         return self.wait().until(EC.visibility_of_element_located(locator))
 
-    def find_all_present(self, locator):
-        return self.wait().until(EC.presence_of_all_elements_located(locator))
-
+    @allure.step('Проверить, что элемент {locator} отображается')
     def is_visible(self, locator):
         self.find_visible(locator)
         return True
 
+    @allure.step('Проверить, что элемент {locator} скрыт')
     def is_invisible(self, locator):
         return self.wait().until(EC.invisibility_of_element_located(locator))
 
+    @allure.step('Кликнуть по элементу {locator}')
     def click(self, locator):
         element = self.wait().until(EC.element_to_be_clickable(locator))
         try:
@@ -57,22 +59,27 @@ class BasePage:
             # кнопку может на мгновение перекрыть оверлей загрузки
             self.driver.execute_script('arguments[0].click();', element)
 
+    @allure.step('Получить текст элемента {locator}')
     def get_text(self, locator):
         return self.find_visible(locator).text
 
+    @allure.step('Ввести текст в поле {locator}')
     def type_text(self, locator, text):
         field = self.find_visible(locator)
         field.clear()
         field.send_keys(text)
 
+    @allure.step('Перетащить элемент {source_locator} в {target_locator}')
     def drag_and_drop(self, source_locator, target_locator):
         source = self.find_visible(source_locator)
         target = self.find_visible(target_locator)
         self.driver.execute_script(DRAG_AND_DROP_JS, source, target)
 
+    @allure.step('Дождаться адреса {url}')
     def wait_url(self, url):
         self.wait().until(EC.url_to_be(url))
 
+    @allure.step('Получить текущий адрес страницы')
     def get_current_url(self):
         return self.driver.current_url
 
